@@ -1,30 +1,29 @@
 class MinStack {
-   
-    int minEle;
-    Stack<Integer> s;
+  
+   Stack<Integer> s;
+   int minEle;
     public MinStack() {
-        s=new Stack<Integer>();
-        minEle=Integer.MAX_VALUE;
+        s = new Stack<Integer>();
+        minEle = Integer.MAX_VALUE;
     }
     
-    public void push(int x) {
-        if(x<=minEle)
-        {
-          s.push(minEle);
-            minEle=x;
+    public void push(int value) {
+        
+        if(value<=minEle){
+            s.push(minEle);
+            minEle=value;
         }
-        s.push(x);
+        s.push(value);
     }
     
     public void pop() {
+        
         if(s.isEmpty())
-        return ;
-       int poped = s.pop();
-       if(poped==minEle)
-       {
-         minEle=s.pop();
-       }
-
+        return;
+        int poped = s.pop();
+        if(poped==minEle){
+            minEle=s.pop();
+        }
     }
     
     public int top() {
@@ -33,9 +32,7 @@ class MinStack {
     
     public int getMin() {
         if(s.isEmpty())
-        {
-            return -1;
-        }
+        return -1;
         return minEle;
     }
 }
@@ -43,7 +40,7 @@ class MinStack {
 /**
  * Your MinStack object will be instantiated and called as such:
  * MinStack obj = new MinStack();
- * obj.push(val);
+ * obj.push(value);
  * obj.pop();
  * int param_3 = obj.top();
  * int param_4 = obj.getMin();
